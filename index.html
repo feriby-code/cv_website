@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananda Feri Setyawan — Freelance Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEAdd;
+    --paper: #EFEAE0;
+    --paper-light:#FAF7EF;
+    --paper-deep:#E6DFCE;
+    --ink:#221F1A;
+    --ink-soft:#5B5548;
+    --ink-faint:#8A8374;
+    --indigo:#2E3F63;
+    --indigo-dark:#1B2740;
+    --indigo-soft:#5A6B8C;
+    --brass:#A2793E;
+    --brass-light:#C79A55;
+    --line:#D8CFB8;
+    --line-strong:#C2B896;
+    --radius:2px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Lora', serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--indigo); color:var(--paper-light);}
+
+  a{color:var(--indigo); text-decoration:none;}
+  a:hover{color:var(--brass);}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--indigo-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--brass-light);
+    display:inline-block;
+  }
+
+  .path-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(239,234,224,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:0.02em;
+  }
+  .nav-mark span{color:var(--brass);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .nav-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    text-transform:lowercase;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+    position:relative;
+    padding-bottom:3px;
+  }
+  .nav-links a:hover{color:var(--indigo);}
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0%; height:1px; background:var(--brass);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--ink);
+    padding:8px 14px;
+    color:var(--ink);
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.35fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+  }
+  .hero h1{
+    font-size:clamp(40px, 6vw, 66px);
+    line-height:1.03;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--indigo);
+  }
+  .hero-role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+    margin-bottom:26px;
+    line-height:1.7;
+  }
+  .hero-desc{
+    max-width:520px;
+    color:var(--ink-soft);
+    font-size:16.5px;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding:13px 22px;
+    border:1px solid var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all .2s ease;
+  }
+  .btn-primary{
+    background:var(--indigo);
+    border-color:var(--indigo);
+    color:var(--paper-light);
+  }
+  .btn-primary:hover{background:var(--indigo-dark); color:var(--paper-light); border-color:var(--indigo-dark);}
+  .btn-ghost{color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); }
+
+  /* portrait + stamp */
+  .portrait-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    padding:10px 30px 34px 10px;
+  }
+  .portrait-frame{
+    position:relative;
+    width:min(100%, 300px);
+    background:var(--paper-light);
+    padding:14px;
+    box-shadow:0 22px 44px -20px rgba(34,31,26,0.35);
+  }
+  .portrait-frame img{
+    display:block;
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+  }
+  .portrait-frame .corner{
+    position:absolute;
+    width:16px;
+    height:16px;
+    pointer-events:none;
+  }
+  .portrait-frame .corner.tl{ top:6px; left:6px; border-top:1px solid var(--brass-light); border-left:1px solid var(--brass-light); }
+  .portrait-frame .corner.tr{ top:6px; right:6px; border-top:1px solid var(--brass-light); border-right:1px solid var(--brass-light); }
+  .portrait-frame .corner.bl{ bottom:6px; left:6px; border-bottom:1px solid var(--brass-light); border-left:1px solid var(--brass-light); }
+  .portrait-frame .corner.br{ bottom:6px; right:6px; border-bottom:1px solid var(--brass-light); border-right:1px solid var(--brass-light); }
+
+  .stamp{
+    position:absolute;
+    width:118px;
+    height:118px;
+    left:-30px;
+    bottom:-30px;
+    transform:rotate(-9deg);
+    transition:transform .4s ease;
+  }
+  .portrait-wrap:hover .stamp{ transform:rotate(-3deg) scale(1.05); }
+  .stamp .bg{
+    fill:var(--paper);
+    stroke:none;
+  }
+  .stamp text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:6.6px;
+    letter-spacing:1.4px;
+    fill:var(--indigo);
+  }
+  .stamp .ring{
+    fill:none;
+    stroke:var(--indigo);
+    stroke-width:1;
+  }
+  .stamp .center-star{
+    fill:var(--brass);
+  }
+  .stamp .center-txt{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:7.5px;
+    fill:var(--indigo-dark);
+    text-anchor:middle;
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding:76px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-head{
+    margin-bottom:44px;
+  }
+  .sec-head h2{
+    font-size:clamp(28px,3.4vw,38px);
+    margin-top:8px;
+  }
+
+  /* reveal */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- TENTANG ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-lead{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-style:italic;
+    font-size:24px;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .about-lead::first-letter{
+    font-size:58px;
+    font-weight:600;
+    font-style:normal;
+    float:left;
+    line-height:0.8;
+    padding-right:10px;
+    padding-top:6px;
+    color:var(--indigo);
+  }
+  .about-facts{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .about-fact{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dashed var(--line-strong);
+    padding-bottom:12px;
+    font-size:14.5px;
+  }
+  .about-fact dt{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+  }
+  .about-fact dd{margin:0; color:var(--ink); font-weight:500;}
+
+  /* ---------- LAYANAN ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+  }
+  @media (max-width:760px){ .services{grid-template-columns:1fr;} }
+  .service{
+    background:var(--paper-light);
+    padding:36px;
+  }
+  .service .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--brass);
+    margin-bottom:18px;
+    display:block;
+  }
+  .service h3{
+    font-size:23px;
+    margin-bottom:12px;
+  }
+  .service p{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:0 0 20px;
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    border:1px solid var(--line-strong);
+    padding:6px 11px;
+    color:var(--ink-soft);
+    border-radius:1px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    display:flex;
+    flex-direction:column;
+  }
+  .tl-item{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:28px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+  }
+  .tl-item:first-child{border-top:1px solid var(--line);}
+  @media (max-width:640px){
+    .tl-item{grid-template-columns:1fr; gap:8px;}
+  }
+  .tl-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    padding-top:4px;
+  }
+  .tl-content h3{
+    font-size:19px;
+    margin-bottom:10px;
+    line-height:1.3;
+  }
+  .tl-content ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+  }
+  .tl-content li{margin-bottom:4px;}
+
+  /* ---------- PROYEK ---------- */
+  .projects{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+  }
+  .project{
+    background:var(--paper-light);
+    padding:32px 36px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:700px){
+    .project{grid-template-columns:1fr;}
+  }
+  .project-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--brass);
+    display:block;
+    margin-bottom:8px;
+  }
+  .project h3{
+    font-size:20px;
+    margin-bottom:8px;
+    line-height:1.35;
+  }
+  .project p{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin:0 0 14px;
+    max-width:560px;
+  }
+  .project ul{
+    margin:0 0 14px;
+    padding-left:18px;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  .project-link{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    white-space:nowrap;
+    border:1px solid var(--indigo);
+    color:var(--indigo);
+    padding:9px 15px;
+    align-self:start;
+    justify-self:start;
+  }
+  .project-link:hover{ background:var(--indigo); color:var(--paper-light); }
+
+  /* ---------- PENGHARGAAN ---------- */
+  .awards{
+    display:flex;
+    flex-direction:column;
+  }
+  .award{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+    gap:20px;
+  }
+  .award:last-child{border-bottom:1px solid var(--line);}
+  .award-name{font-size:16px; color:var(--ink);}
+  .award-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+
+  /* ---------- PENDIDIKAN ---------- */
+  .edu-item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    padding:24px 0;
+    border-top:1px solid var(--line);
+    gap:16px;
+  }
+  .edu-item:last-child{border-bottom:1px solid var(--line);}
+  .edu-item h3{font-size:19px; margin-bottom:4px;}
+  .edu-item .prog{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .edu-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    white-space:nowrap;
+    padding-top:4px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .skill-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:10px 18px;
+    border:1px solid var(--indigo);
+    color:var(--indigo);
+    border-radius:20px;
+  }
+
+  /* ---------- KONTAK / FOOTER ---------- */
+  footer{
+    padding:80px 0 40px;
+    position:relative;
+  }
+  .contact-cta{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px;
+  }
+  .contact-cta h2{
+    font-size:clamp(30px,4.5vw,46px);
+    margin-bottom:18px;
+  }
+  .contact-cta p{
+    color:var(--ink-soft);
+    margin-bottom:30px;
+  }
+  .contact-list{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    margin-bottom:70px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:24px 0;
+  }
+  .contact-list a{color:var(--ink);}
+  .contact-list a:hover{color:var(--indigo);}
+  .contact-list span{color:var(--ink-faint);}
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-faint);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .stamp{transition:none;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--indigo);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">afs<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#tentang">/tentang</a></li>
+      <li><a href="#pengalaman">/pengalaman</a></li>
+      <li><a href="#proyek">/proyek</a></li>
+      <li><a href="#pendidikan">/pendidikan</a></li>
+      <li><a href="#kontak">/kontak</a></li>
+    </ul>
+    <a class="nav-cta" href="#kontak">Hubungi</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Freelance Web Developer &amp; Pendamping Skripsi</p>
+      <h1>Ananda Feri<br><em>Setyawan</em></h1>
+      <p class="hero-role">Lulusan S-1 Teknik Informatika, Universitas Islam Sultan Agung Semarang<br>Berbasis di Demak, Jawa Tengah</p>
+      <p class="hero-desc">Membantu individu, UMKM, dan mahasiswa merampungkan dua hal yang sama-sama butuh ketelitian: website yang berjalan rapi, dan skripsi/tugas akademik yang selesai tepat waktu.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#proyek">Lihat Proyek →</a>
+        <a class="btn btn-ghost" href="#kontak">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait-frame">
+        <img src="assets/profile.jpg" alt="Foto Ananda Feri Setyawan">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <svg class="stamp" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stempel Ananda Feri Setyawan, Freelance Developer">
+          <circle class="bg" cx="130" cy="130" r="122"/>
+          <circle class="ring" cx="130" cy="130" r="118"/>
+          <circle class="ring" cx="130" cy="130" r="100"/>
+          <path id="topCircle" d="M 30,130 A 100,100 0 0 1 230,130" fill="none"/>
+          <path id="botCircle" d="M 230,130 A 100,100 0 0 1 30,130" fill="none"/>
+          <text><textPath href="#topCircle" startOffset="50%" text-anchor="middle">ANANDA FERI SETYAWAN</textPath></text>
+          <text><textPath href="#botCircle" startOffset="50%" text-anchor="middle">WEB DEVELOPER • JASA SKRIPSI</textPath></text>
+          <polygon class="center-star" points="130,96 138,118 161,118 142,132 149,155 130,141 111,155 118,132 99,118 122,118"/>
+          <text class="center-txt" x="130" y="180">SIAP MEMBANTU</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/tentang</p>
+      <h2>Tentang Saya</h2>
+    </div>
+    <div class="about-grid reveal">
+      <p class="about-lead">Bagi saya, kode dan tulisan akademik sama-sama soal struktur — menyusun sesuatu yang berantakan menjadi jelas, urut, dan bisa dipertanggungjawabkan.</p>
+      <dl class="about-facts">
+        <div class="about-fact"><dt>Domisili</dt><dd>Demak, Jawa Tengah</dd></div>
+        <div class="about-fact"><dt>Pendidikan</dt><dd>S-1 Teknik Informatika, UNISSULA</dd></div>
+        <div class="about-fact"><dt>Fokus</dt><dd>Fullstack Web Development</dd></div>
+        <div class="about-fact"><dt>Layanan Lain</dt><dd>Bimbingan Skripsi &amp; Tugas Akademik</dd></div>
+        <div class="about-fact"><dt>Status</dt><dd>Terbuka untuk proyek freelance</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/layanan</p>
+      <h2>Yang Bisa Saya Bantu</h2>
+    </div>
+    <div class="services reveal">
+      <div class="service">
+        <span class="idx">01 — Development</span>
+        <h3>Pembuatan Website</h3>
+        <p>Website portofolio, company profile, hingga sistem informasi sederhana — dikerjakan fullstack dari desain sampai deploy.</p>
+        <div class="chips">
+          <span class="chip">Fullstack Web Dev</span>
+          <span class="chip">Capstone / Sistem Informasi</span>
+          <span class="chip">IoT + AI</span>
+        </div>
+      </div>
+      <div class="service">
+        <span class="idx">02 — Akademik</span>
+        <h3>Jasa Bantu Skripsi &amp; Tugas</h3>
+        <p>Pendampingan penyusunan skripsi, laporan, dan tugas kuliah — dari perumusan masalah hingga rapi siap sidang.</p>
+        <div class="chips">
+          <span class="chip">Penyusunan Skripsi</span>
+          <span class="chip">Tugas Kuliah</span>
+          <span class="chip">Project Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/pengalaman</p>
+      <h2>Pengalaman &amp; Kegiatan</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-date">Feb 2024 — Sept 2025</div>
+        <div class="tl-content">
+          <h3>Magang, Lembaga Pengembangan Alumni dan Kemahasiswaan UNISSULA</h3>
+          <ul>
+            <li>Mengurus hal administratif seputar kemahasiswaan</li>
+            <li>Menjadi koordinator dan operator pada beberapa acara kampus</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">Agu 2023 — Des 2024</div>
+        <div class="tl-content">
+          <h3>Ketua Forum Bidikmisi dan KIP-K Sultan Agung</h3>
+          <ul>
+            <li>Mengawasi seluruh mahasiswa Bidikmisi dan KIP-K Sultan Agung</li>
+            <li>Mengoordinasikan kegiatan dan administrasi seluruh mahasiswa Bidikmisi dan KIP-K</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">Agu 2023 — Des 2023</div>
+        <div class="tl-content">
+          <h3>Peserta Studi Independen Bersertifikat — Fullstack Web Developer (GITS)</h3>
+          <ul>
+            <li>Menjalani pembelajaran Fullstack Web Developer</li>
+            <li>Menyelesaikan capstone project fullstack web developer</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">Mar 2023 — Jun 2023</div>
+        <div class="tl-content">
+          <h3>Asisten Praktikum Basis Data</h3>
+          <ul>
+            <li>Membantu mengawasi pembelajaran saat kelas praktikum</li>
+            <li>Melakukan skoring dan koreksi hasil pretest serta postest</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">Mar 2022</div>
+        <div class="tl-content">
+          <h3>10 Besar Duta Fakultas Teknologi Industri</h3>
+          <ul>
+            <li>Melakukan presentasi individual mengenai duta dalam dunia teknologi</li>
+            <li>Menjalani praktik menjadi seorang duta</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/proyek</p>
+      <h2>Proyek Universitas</h2>
+    </div>
+    <div class="projects reveal">
+
+      <div class="project">
+        <div>
+          <span class="project-date">Juni 2023 — November 2023 · Program Pembinaan Mahasiswa Wirausaha</span>
+          <h3>MS. CIoT — Medical Smart Checkup Internet of Things Berbasis AI</h3>
+          <p>Alat medical checkup multi fungsi untuk diagnosa penyakit non-invasif, dikembangkan dengan pendanaan P2MW dari Puspresnas dan Kemenristek hingga tahap laporan akhir.</p>
+          <ul>
+            <li>Mendapat pendanaan P2MW, proyek selesai sampai laporan akhir</li>
+            <li>Tampil sebagai peserta KMI EXPO 2023 di Universitas Pendidikan Ganesha, Bali</li>
+          </ul>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/ms.ciot/" target="_blank" rel="noopener">Lihat di Instagram ↗</a>
+      </div>
+
+      <div class="project">
+        <div>
+          <span class="project-date">Juni 2023 — November 2023 · Program Kreativitas Mahasiswa (PKM-PM)</span>
+          <h3>Interactive Parenting Stoikisme — Smart Website &amp; Flash Card</h3>
+          <p>Menunjang Emotional Quotient siswa SD Negeri Pandean Lamper 02 Semarang lewat smart website yang menghubungkan pemantauan orang tua, guru, dan siswa.</p>
+          <ul>
+            <li>Mendapat pendanaan PKM-PM, proyek selesai sampai laporan akhir</li>
+            <li>Membangun smart website untuk monitoring lintas orang tua, guru, dan siswa</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project">
+        <div>
+          <span class="project-date">Juni 2023 — November 2023 · Program Kreativitas Mahasiswa (PKM-GFT)</span>
+          <h3>Sistem Kereta Gantung Otomatis Berbasis Panel Surya</h3>
+          <p>Gagasan untuk mengatasi keterlambatan pengiriman paket e-commerce di daerah pegunungan Indonesia, dirancang sebagai solusi lima tahun ke depan.</p>
+          <ul>
+            <li>Mendapat insentif PKM-GFT, proyek selesai sampai laporan akhir</li>
+          </ul>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/p/Cv4wqlqrU5a/" target="_blank" rel="noopener">Lihat di Instagram ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="penghargaan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/penghargaan</p>
+      <h2>Penghargaan</h2>
+    </div>
+    <div class="awards reveal">
+      <div class="award">
+        <span class="award-name">Peserta KMI EXPO Tahun 2023</span>
+        <span class="award-date">November 2023</span>
+      </div>
+      <div class="award">
+        <span class="award-name">Peraih Pendanaan Program Pembinaan Mahasiswa Wirausaha Tahun 2023</span>
+        <span class="award-date">Juni 2023</span>
+      </div>
+      <div class="award">
+        <span class="award-name">Peraih Pendanaan Program Kreativitas Mahasiswa Tahun 2023</span>
+        <span class="award-date">Juni 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pendidikan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/pendidikan</p>
+      <h2>Riwayat Pendidikan</h2>
+    </div>
+    <div class="reveal">
+      <div class="edu-item">
+        <div>
+          <h3>Universitas Islam Sultan Agung Semarang</h3>
+          <span class="prog">S-1 Teknik Informatika</span>
+        </div>
+        <span class="edu-date">Juli 2021 — Sept 2025</span>
+      </div>
+      <div class="edu-item">
+        <div>
+          <h3>SMK Negeri 2 Demak</h3>
+          <span class="prog">Teknik Komputer dan Jaringan</span>
+        </div>
+        <span class="edu-date">Juli 2018 — Mei 2021</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kemampuan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="path-label">/kemampuan</p>
+      <h2>Kemampuan</h2>
+    </div>
+    <div class="skills-wrap reveal">
+      <span class="skill-pill">Problem Solving</span>
+      <span class="skill-pill">Public Speaking</span>
+      <span class="skill-pill">Project Management</span>
+      <span class="skill-pill">Microsoft Office</span>
+      <span class="skill-pill">Canva</span>
+    </div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="contact-cta reveal">
+      <p class="path-label" style="text-align:center;">/kontak</p>
+      <h2>Mari Diskusikan<br>Proyek Anda</h2>
+      <p>Butuh website baru, atau pendampingan menyelesaikan skripsi dan tugas? Kirim pesan, saya balas secepatnya.</p>
+      <a class="btn btn-primary" href="https://wa.me/6289539758348" target="_blank" rel="noopener">Chat via WhatsApp →</a>
+    </div>
+
+    <div class="contact-list reveal">
+      <a href="tel:+6289539758348">+62 895-3975-8348</a>
+      <span>·</span>
+      <a href="mailto:anandasetyawan123@gmail.com">anandasetyawan123@gmail.com</a>
+      <span>·</span>
+      <span>Demak, Jawa Tengah</span>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Ananda Feri Setyawan</span>
+      <span>// akhir_berkas.md</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  items.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
